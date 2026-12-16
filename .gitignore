@@ -1,0 +1,9 @@
+# local preview / screenshot artifacts
+_preview*.html
+_shot*.png
+_edgeprofile*/
+_tmp_*/
+
+# local backups and working copies
+*.backup-*.html
+shelf.html
