@@ -283,7 +283,7 @@ h2.sec{font-family:var(--font-disp);text-transform:uppercase;letter-spacing:.05e
   position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;
   border:1px solid rgba(255,255,255,.14);
   box-shadow:0 24px 44px -18px rgba(0,0,0,.85);
-  transition:transform .3s cubic-bezier(.2,.7,.25,1),box-shadow .3s ease,border-color .3s ease;
+  transition:transform var(--dur-2) var(--ease-soft),box-shadow var(--dur-2) ease,border-color var(--dur-1) ease;
 }
 .hero-art .sleeve-cell:hover .mini-sleeve,
 .hero-art .sleeve-cell:focus-visible .mini-sleeve{
@@ -321,7 +321,7 @@ h2.sec{font-family:var(--font-disp);text-transform:uppercase;letter-spacing:.05e
 .sleeve{
   position:absolute;inset:0;border-radius:13px;overflow:hidden;z-index:2;
   box-shadow:0 18px 34px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.07);
-  transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s;
+  transition:transform var(--dur-3) var(--ease-soft),box-shadow var(--dur-3) var(--ease-soft);
   background:#111;
 }
 .rec:hover .sleeve{transform:translateX(-9%) rotate(-.6deg);box-shadow:0 26px 46px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.2)}
@@ -330,7 +330,7 @@ h2.sec{font-family:var(--font-disp);text-transform:uppercase;letter-spacing:.05e
 .rec:active .sleeve{transform:translateX(-9%) rotate(-.6deg) scale(.985);transition-duration:.12s}
 /* --- the object that slides out from behind the sleeve, per format --- */
 .discart{position:absolute;z-index:1;pointer-events:none;
-  transition:transform .44s cubic-bezier(.2,.8,.2,1),opacity .4s ease;will-change:transform,opacity}
+  transition:transform var(--dur-3) var(--ease-soft),opacity var(--dur-2) ease;will-change:transform,opacity}
 .peek{top:7%;left:8%;width:92%;height:86%;opacity:0}
 .rec:hover .peek,.rec:focus-visible .peek{opacity:1}
 .rec.sel .peek,body.selecting .peek{opacity:0}
@@ -479,7 +479,7 @@ body.selecting .peek,body.selecting .discart{opacity:0;transition:none}
 .search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint)}
 .search-box .inp{padding-left:36px;height:40px;border-radius:999px;background:var(--glass)}
 .seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--border)}
-.seg button{width:36px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--sub);transition:.16s}
+.seg button{width:36px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--sub);transition:background var(--dur-1) ease,color var(--dur-1) ease}
 .seg button svg{width:15px;height:15px}
 .seg button.on{background:linear-gradient(135deg,var(--acc-1),var(--acc-2));color:#0b0a18}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
@@ -506,7 +506,7 @@ body.selecting .peek,body.selecting .discart{opacity:0;transition:none}
   position:relative;flex:0 0 45px;width:45px;height:600px;border-radius:6px;cursor:pointer;overflow:hidden;
   background:linear-gradient(180deg,#fbfcfc 0%,#e1e6e9 22%,#f1f3f4 50%,#dde2e6 80%,#f6f7f8 100%);
   box-shadow:0 12px 16px -10px rgba(0,0,0,.6);
-  transition:transform .3s var(--ease-spring),box-shadow .3s ease;transform-origin:bottom center;
+  transition:transform var(--dur-2) var(--ease-spring),box-shadow var(--dur-2) ease;transform-origin:bottom center;
   -webkit-user-select:none;user-select:none;
 }
 /* side walls of the case, seen edge-on */
@@ -621,10 +621,10 @@ tbody tr.sel .tcover{outline:2px solid var(--acc-1);outline-offset:1px;border-ra
 /* A: same-document View Transitions — the browser snapshots old/new frames and
    tweens them on the compositor. Root gets a quick cross-fade; a clicked cover
    is given a shared name so it physically flies into the album page. */
-::view-transition-old(root){animation:vt-old .15s ease both}
-::view-transition-new(root){animation:vt-new .26s var(--ease-out-quint) both}
-::view-transition-group(rec-art){animation-duration:.46s;animation-timing-function:var(--ease-out-quint)}
-::view-transition-old(rec-art){animation:vt-old .14s ease both}
+::view-transition-old(root){animation:vt-old var(--dur-1) ease both}
+::view-transition-new(root){animation:vt-new var(--dur-2) var(--ease-out-quint) both}
+::view-transition-group(rec-art){animation-duration:var(--dur-3);animation-timing-function:var(--ease-out-quint)}
+::view-transition-old(rec-art){animation:vt-old var(--dur-1) ease both}
 @keyframes vt-old{to{opacity:0}}
 @keyframes vt-new{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
 
@@ -681,7 +681,7 @@ button.spend-row{cursor:pointer;background:none;border:0}
 .as-row .amt em{display:block;font-style:normal;font-size:9.5px;font-weight:600;color:var(--faint);margin-top:2px}
 
 /* hover card listing every copy behind an artist total */
-#artTip{position:fixed;z-index:220;left:0;top:0;width:308px;max-width:calc(100vw - 24px);padding:12px 13px;border-radius:14px;
+#artTip{position:fixed;z-index:220;left:0;top:0;width:422px;box-sizing:border-box;padding:12px 13px;border-radius:14px;
   background:var(--card-hi);border:1px solid var(--border-hi);box-shadow:0 26px 50px -24px rgba(0,0,0,.9);
   opacity:0;pointer-events:none;transition:opacity .13s ease}
 #artTip.on{opacity:1}
@@ -689,8 +689,13 @@ button.spend-row{cursor:pointer;background:none;border:0}
 #artTip .th b{flex:1;min-width:0;font-size:13px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #artTip .th span{font-size:10.5px;color:var(--acc-1);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 #artTip .ti{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-top:1px solid var(--border)}
-#artTip .ti .t{font-size:11.5px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#artTip .ti .m{font-size:10px;color:var(--faint);font-variant-numeric:tabular-nums}
+#artTip .ti .t{display:flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;font-weight:700;line-height:1.3}
+#artTip .ti .t .fm{flex:none;display:inline-grid;place-items:center;min-width:23px;height:15px;padding:0 4px;border-radius:4px;font-size:8.5px;font-weight:900;letter-spacing:.05em;line-height:1;background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--sub)}
+#artTip .ti .t .fm.lp{background:var(--ok);color:#08110c}
+#artTip .ti .t .fm.cd{background:#60a5fa;color:#06111f}
+#artTip .ti .t .fm.ct{background:#fbbf24;color:#1a1203}
+#artTip .ti .t .ttl{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#artTip .ti .t .m{flex:none;font-size:10px;color:var(--faint);font-weight:600;font-variant-numeric:tabular-nums}
 #artTip .ti .c{text-align:right;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
 #artTip .ti .c em{display:block;font-style:normal;font-size:9.5px;font-weight:600;color:var(--faint);margin-top:1px}
 #artTip .tf{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border-hi);font-size:10.5px;color:var(--sub);font-weight:700}
@@ -710,7 +715,7 @@ body[data-route="album"] #app{max-width:1460px}
 /* All three formats slide out the same way: the object passes under the info
    column, which sits on top with translucent cards, so it shows through them. */
 .disc-peek{top:5%;right:0;width:90%;height:90%;opacity:0;z-index:2;
-  transition:transform .44s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
+  transition:transform var(--dur-3) var(--ease-soft),opacity var(--dur-2) ease}
 /* The cassette must end where the grid card ends: card tape runs from 62% to
    122.7% of the cover, so here it has to reach 71.7% (it starts at 57%).
    That is +14.7% of the cover, i.e. 28.8% of the tape's own 51% width, which
@@ -850,7 +855,7 @@ html[data-lang="zh"] .cpe-row.th{font-size:10.5px;letter-spacing:.05em}
 .cpe-row .copy-del{align-self:center}
 .detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 .stars{display:flex;gap:3px;color:var(--faint)}
-.stars button{color:inherit;transition:.15s;font-size:15px;line-height:1}
+.stars button{color:inherit;transition:transform var(--dur-1) var(--ease-spring),color var(--dur-1) ease,text-shadow var(--dur-1) ease;font-size:15px;line-height:1}
 .stars button.on{color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.4)}
 .stars button:hover{transform:scale(1.15)}
 /* in the editor the stars are the control, so they get the same box as every
@@ -859,19 +864,21 @@ html[data-lang="zh"] .cpe-row.th{font-size:10.5px;letter-spacing:.05em}
 .stars-field button{font-size:19px;padding:0 1px}
 .stars-field:focus-within{border-color:color-mix(in srgb,var(--acc-1) 65%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc-1) 18%,transparent)}
 .tracklist{display:flex;flex-direction:column}
-.track{display:grid;grid-template-columns:40px 1fr auto;gap:12px;padding:9px 4px;border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);align-items:center;font-size:13px}
+.track{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;padding:9px 6px;border-radius:8px;border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);align-items:baseline;font-size:13px;transition:background .16s ease,box-shadow .16s ease}
 /* a plain-numbered tracklist (Discogs CDs, hand-typed lists) has no side
    prefix, so its rows run without the position column */
-.track.no-n{grid-template-columns:1fr auto}
+.track.no-n{grid-template-columns:minmax(0,1fr) auto}
 .track:last-child{border-bottom:0}
-.track .n{font-size:10.5px;color:var(--faint);font-weight:700;letter-spacing:.08em}
+.track .n{font-size:10.5px;color:var(--faint);font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.track .ttl{min-width:0;overflow-wrap:anywhere}
 .track:hover{background:color-mix(in srgb,var(--acc-1) 7%,transparent)}
-.track .dur{font-size:11.5px;color:var(--faint)}
+.track .dur{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--faint);text-align:right;min-width:3.4ch;white-space:nowrap;letter-spacing:.01em}
 
 /* lists */
 .list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.list-card{padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--border);cursor:pointer;transition:.18s}
+.list-card{padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--border);cursor:pointer;transition:transform var(--dur-2) var(--ease-soft),border-color var(--dur-1) ease,background var(--dur-1) ease}
 .list-card:hover{transform:translateY(-2px);border-color:var(--border-hi);background:var(--card-hi)}
+.list-card:active{transform:translateY(0) scale(.985);transition-duration:.08s}
 .stack{display:flex;margin-bottom:12px;height:56px}
 .stack .tcover{width:48px;height:48px;border-radius:7px;margin-right:-22px;box-shadow:0 6px 14px -6px #000;border:1px solid rgba(255,255,255,.12)}
 
@@ -890,7 +897,7 @@ html[data-lang="zh"] .cpe-row.th{font-size:10.5px;letter-spacing:.05em}
    enough to hide the page on its own. */
 .overlay{
   position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px;
-  background:color-mix(in srgb,var(--bg) 88%,transparent);animation:fade .14s ease;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);animation:fade var(--dur-1) ease;
   /* the page behind must never take over the scroll — that would force a full
      repaint mid-gesture */
   overscroll-behavior:contain;
@@ -901,7 +908,7 @@ html[data-lang="zh"] .cpe-row.th{font-size:10.5px;letter-spacing:.05em}
   --sheet-bg:color-mix(in srgb,var(--bg2) 97%,var(--card));
   width:min(760px,100%);min-width:0;max-height:min(88vh,900px);overflow:auto;border-radius:22px;
   background:var(--sheet-bg);border:1px solid var(--border-hi);
-  box-shadow:0 26px 60px -30px #000;animation:rise .2s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 26px 60px -30px #000;animation:rise var(--dur-2) var(--ease-out-quint);
   overscroll-behavior:contain;
 }
 /* the record editor carries a seven-column sub-table, so it asks for a wider
@@ -911,13 +918,13 @@ html[data-lang="zh"] .cpe-row.th{font-size:10.5px;letter-spacing:.05em}
    without a single JS line; the exit is a class the close path adds for 200ms.
    Browsers without it keep the keyframes above and simply close instantly. */
 @supports (transition-behavior:allow-discrete){
-  .overlay{animation:none;opacity:1;transition:opacity .18s ease}
+  .overlay{animation:none;opacity:1;transition:opacity var(--dur-1) ease}
   .overlay.is-out{opacity:0}
   .sheet{animation:none;opacity:1;transform:none;
-    transition:transform .32s var(--ease-out-quint),opacity .2s ease}
+    transition:transform var(--dur-3) var(--ease-out-quint),opacity var(--dur-1) ease}
   /* the exit is deliberately shorter than the entry, and finishes inside the
      220ms the close path waits before dropping the node */
-  .overlay.is-out .sheet{opacity:0;transform:translate3d(0,10px,0) scale(.99);transition-duration:.18s}
+  .overlay.is-out .sheet{opacity:0;transform:translate3d(0,10px,0) scale(.99);transition-duration:var(--dur-1)}
   @starting-style{
     .overlay{opacity:0}
     .sheet{opacity:0;transform:translate3d(0,16px,0) scale(.985)}
@@ -950,9 +957,9 @@ html.modal-open body::after{display:none}
   padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:600;
   background:color-mix(in srgb,var(--bg2) 75%,#000);color:var(--text);
   border:1px solid var(--border-hi);box-shadow:0 16px 34px -18px #000;
-  display:flex;align-items:center;gap:8px;animation:toast-in .26s var(--ease-spring) both;
+  display:flex;align-items:center;gap:8px;animation:toast-in var(--dur-2) var(--ease-spring) both;
 }
-.toast.out{animation:toast-out .2s ease both}
+.toast.out{animation:toast-out var(--dur-1) ease both}
 @keyframes toast-in{from{opacity:0;transform:translate3d(0,10px,0) scale(.96)}to{opacity:1;transform:none}}
 @keyframes toast-out{to{opacity:0;transform:translate3d(0,8px,0) scale(.98)}}
 .toast svg{width:14px;height:14px;color:var(--ok)}
@@ -995,7 +1002,7 @@ html.modal-open body::after{display:none}
   border:1px solid color-mix(in srgb,var(--acc-1) 32%,transparent)}
 .help-ic svg{width:20px;height:20px}
 .swatches{display:flex;gap:9px;flex-wrap:wrap}
-.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;transition:.15s;position:relative}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;transition:transform var(--dur-1) ease,border-color var(--dur-1) ease,box-shadow var(--dur-1) ease;position:relative}
 .sw:hover{transform:scale(1.08)}
 .sw.on{border-color:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc-1) 25%,transparent)}
 .seg-theme{display:flex;gap:6px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);width:fit-content}
@@ -1089,6 +1096,177 @@ html[data-lite="1"] .tabbar{background:color-mix(in srgb,var(--bg) 94%,var(--car
 html[data-lite="1"] body::before{filter:none}
 html[data-lite="1"] body::after{display:none}
 html[data-lite="1"] .sleeve{box-shadow:0 10px 22px -16px rgba(0,0,0,.85)}
+
+/* ============ detail plus: LP sleeve / CD jewel case ============ */
+.detail .art-col{position:relative;min-width:0}
+@media (min-width:1081px){
+  .detail .art-col{position:sticky;top:90px;align-self:start}
+}
+/* cover-tone accents, scoped to the album page */
+.detail .art-stage .sleeve{
+  box-shadow:0 20px 40px -22px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.10),
+    0 0 46px -18px color-mix(in srgb,var(--cov-1) 46%,transparent);
+  transition:transform var(--dur-3) var(--ease-soft),box-shadow var(--dur-3) var(--ease-soft);
+}
+.detail .eyebrow::before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;
+  background:var(--cov-1);box-shadow:0 0 10px color-mix(in srgb,var(--cov-1) 70%,transparent);
+  vertical-align:1px;
+}
+.detail .track:hover{
+  background:color-mix(in srgb,var(--cov-1) 9%,transparent);
+  box-shadow:inset 2px 0 0 color-mix(in srgb,var(--cov-ink) 75%,transparent);
+}
+.detail .track:hover .n{color:var(--cov-ink)}
+
+/* --- flip stage --- */
+.art-stage.flipstage{cursor:pointer;outline:none}
+.art-stage.flipstage:focus-visible{outline:2px solid color-mix(in srgb,var(--cov-ink) 70%,var(--text));outline-offset:7px;border-radius:18px}
+.flip{
+  position:absolute;inset:0;z-index:3;transform-style:preserve-3d;
+  transform:translateX(var(--slide,0)) rotateY(var(--flip,0deg));
+  transition:transform var(--dur-3) var(--ease-soft);will-change:transform;
+}
+.art-stage.is-flipped .flip{--flip:180deg}
+.art-stage.flipstage:hover .sleeve{transform:none}
+.art-stage.flipstage:hover .flip{--slide:-5%}
+.art-stage.flipstage.is-flipped:hover .flip{--slide:0}
+.face{
+  position:absolute;inset:0;border-radius:16px;container-type:size;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.face.back{transform:rotateY(180deg)}
+.art-stage.is-flipped .disc-peek{opacity:0!important;transform:translateX(0) rotate(0deg)}
+
+/* flip control under the stage */
+.art-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.flip-btn{
+  display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--cov-1) 38%,var(--border));background:var(--glass);
+  color:var(--text);font-size:12px;font-weight:700;
+  transition:border-color var(--dur-1) ease,background var(--dur-1) ease,color var(--dur-1) ease,transform var(--dur-2) var(--ease-spring);
+}
+.flip-btn svg{width:14px;height:14px;color:var(--cov-ink);transition:transform var(--dur-2) var(--ease-soft)}
+.flip-btn:hover{border-color:color-mix(in srgb,var(--cov-1) 70%,var(--border-hi));background:color-mix(in srgb,var(--cov-1) 12%,var(--glass))}
+.flip-btn:active{transform:scale(.95);transition-duration:.08s}
+.flip-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--cov-1) 18%,var(--glass));border-color:color-mix(in srgb,var(--cov-1) 60%,var(--border-hi))}
+.flip-btn[aria-pressed="true"] svg{transform:rotate(180deg)}
+.flip-hint{font-size:11px;color:var(--faint)}
+
+/* --- generated back cover --- */
+.cover-back{
+  position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;
+  padding:7.2cqw 6.8cqw 5.6cqw;
+  box-shadow:0 24px 50px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08),
+    0 0 48px -20px color-mix(in srgb,var(--cov-1) 50%,transparent);
+}
+.cover-back::before,.cover-back::after{content:"";position:absolute;inset:0;pointer-events:none}
+.cover-back>*{position:relative;z-index:1}
+.cover-back.lp{
+  --bk-sub:#6d6051;--bk-rule:rgba(35,28,21,.2);--bk-ink:#231c15;
+  background:linear-gradient(152deg,#f5efe2 0%,#ebe1cf 56%,#e2d5bf 100%);color:var(--bk-ink);
+}
+.cover-back.lp::before{
+  background:
+    repeating-linear-gradient(0deg,rgba(70,52,32,.045) 0 1px,transparent 1px 3px),
+    radial-gradient(90% 80% at 18% 10%,rgba(255,255,255,.5),transparent 62%);
+  mix-blend-mode:multiply;opacity:.75;
+}
+.cover-back.lp::after{
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 0 46px rgba(85,60,32,.16);border-radius:inherit;
+}
+.bk-head{flex:none}
+.bk-art{font-size:2.05cqw;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bk-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-title{
+  font-family:var(--font-disp);font-size:6.4cqw;line-height:.96;letter-spacing:.025em;text-transform:uppercase;
+  margin-top:1.3cqw;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.bk-meta{font-size:2.05cqw;letter-spacing:.045em;color:var(--bk-sub);margin-top:1.5cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-rule{flex:none;height:1px;background:var(--bk-rule);margin:3cqw 0 2.4cqw;position:relative}
+.bk-rule::before{content:"";position:absolute;left:0;top:-1px;width:22%;height:3px;border-radius:2px;background:color-mix(in srgb,var(--cov-1) 72%,#2a2018)}
+.bk-tracks{flex:1;min-height:0;overflow:auto;scrollbar-width:none}
+.bk-tracks::-webkit-scrollbar{display:none}
+.bk-groups{display:block}
+.bk-groups.multi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2cqw 4.4cqw;align-items:start}
+.bk-group{min-width:0}
+.bk-gl{
+  font-size:1.95cqw;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--bk-sub);
+  padding-bottom:.75cqw;margin-bottom:.85cqw;border-bottom:1.5px solid color-mix(in srgb,var(--cov-1) 65%,var(--bk-ink));
+}
+.bk-tr{
+  display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:1.1cqw;align-items:baseline;
+  padding:.58cqw 0;font-size:2.2cqw;line-height:1.28;
+  border-bottom:1px solid color-mix(in srgb,var(--bk-ink) 11%,transparent);
+}
+.bk-tr:last-child{border-bottom:0}
+.bk-tr.no-pos{grid-template-columns:minmax(0,1fr) auto}
+.bk-pos{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-size:1.8cqw;font-weight:700;color:var(--bk-sub);letter-spacing:.02em;white-space:nowrap}
+.bk-ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-dur{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-size:1.9cqw;color:var(--bk-sub);white-space:nowrap;text-align:right}
+.bk-foot{
+  flex:none;display:flex;justify-content:space-between;gap:2cqw;align-items:baseline;
+  margin-top:2.2cqw;padding-top:1.6cqw;border-top:1px solid var(--bk-rule);
+  font-size:1.85cqw;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--bk-sub);
+  white-space:nowrap;overflow:hidden;
+}
+.bk-foot span{overflow:hidden;text-overflow:ellipsis}
+.bk-empty{height:100%;min-height:24cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.2cqw;text-align:center;color:var(--bk-sub)}
+.bk-empty b{font-size:2.6cqw;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.bk-empty span{font-size:2cqw;opacity:.8}
+/* CD back: dark jewel tray card */
+.cover-back.cd{
+  --bk-sub:#9f9dbf;--bk-rule:rgba(255,255,255,.14);--bk-ink:#ecebff;
+  background:linear-gradient(155deg,#1a1c2b 0%,#0b0c15 58%,#141726 100%);color:#ecebff;
+  padding:6.8cqw 6cqw 5.4cqw 8.4cqw;
+}
+.cover-back.cd::before{
+  inset:0 auto 0 0;width:4.6cqw;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.045) 42%,rgba(0,0,0,.55) 80%,rgba(255,255,255,.08));
+  box-shadow:1px 0 0 rgba(255,255,255,.12);
+}
+.cover-back.cd::after{
+  background:
+    linear-gradient(118deg,transparent 26%,rgba(255,255,255,.075) 38%,rgba(255,255,255,.015) 44%,transparent 54%),
+    radial-gradient(80% 70% at 85% 100%,color-mix(in srgb,var(--cov-1) 22%,transparent),transparent 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 3px rgba(0,0,0,.4);border-radius:inherit;
+}
+.cover-back.cd .bk-art{color:#b4b2d4}
+.cover-back.cd .bk-title{font-family:var(--font-body);font-weight:800;font-size:4.7cqw;line-height:1.06;letter-spacing:.005em;text-transform:none}
+.cover-back.cd .bk-rule{background:rgba(255,255,255,.14)}
+.cover-back.cd .bk-rule::before{background:linear-gradient(90deg,var(--cov-1),var(--cov-2))}
+.cover-back.cd .bk-tr{border-bottom-color:rgba(255,255,255,.08)}
+.cover-back.cd .bk-foot{border-top-color:rgba(255,255,255,.13)}
+/* denser pressings shrink a step instead of clipping */
+.cover-back.dense{padding:6cqw 6cqw 5cqw}
+.cover-back.dense .bk-title{font-size:5.4cqw}
+.cover-back.dense .bk-rule{margin:2.2cqw 0 1.8cqw}
+.cover-back.dense .bk-tr{font-size:1.95cqw;padding:.34cqw 0}
+.cover-back.dense .bk-pos,.cover-back.dense .bk-dur{font-size:1.7cqw}
+.cover-back.dense .bk-foot{margin-top:1.6cqw;padding-top:1.2cqw;font-size:1.7cqw}
+.cover-back.xdense .bk-title{font-size:4.9cqw}
+.cover-back.xdense .bk-tr{font-size:1.75cqw;padding:.2cqw 0}
+.cover-back.cd.dense{padding:6cqw 5.4cqw 4.8cqw 8cqw}
+.cover-back.cd.dense .bk-title{font-size:4.2cqw}
+
+/* tracklist columns in the info panel */
+.tl-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 22px;align-items:start}
+.tl-col{min-width:0}
+.tl-col-h{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--cov-1) 40%,var(--border));
+}
+.tl-col-h span:last-child{letter-spacing:.04em;font-weight:600;text-transform:none;font-size:10.5px}
+html[data-lite="1"] .cover-back{box-shadow:none}
+html[data-lite="1"] .detail .art-stage .sleeve{box-shadow:0 10px 22px -16px rgba(0,0,0,.85)}
+@media (max-width:619px){
+  .tl-groups{grid-template-columns:1fr}
+  .art-bar{gap:8px}
+}
+
+/* ============ missing values: one quiet mark, not a wall of dashes ============ */
+.meta-cell .v .dash,.cp-row .dash{color:var(--faint);font-weight:500}
+
+.flip-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--cov-1,var(--acc-1)) 72%,var(--text));outline-offset:3px}
 </style>
 </head>
 <body>
@@ -1390,8 +1568,184 @@ function trackLineHTML(t){
   const n = normalizeTrack(t);
   if(!n) return '';
   const [pos, title, dur] = n;
-  return `<div class="track${pos?'':' no-n'}">${pos?`<span class="n">${esc(pos)}</span>`:''}<span>${esc(title)}</span><span class="dur mono">${esc(dur)}</span></div>`;
+  return `<div class="track${pos?'':' no-n'}">${pos?`<span class="n">${esc(pos)}</span>`:''}<span class="ttl">${esc(title)}</span><span class="dur mono">${esc(dur)}</span></div>`;
 }
+/* ---------- album back cover + grouped tracklist ---------- */
+function cleanMeta(v){
+  const s = String(v == null ? '' : v).trim();
+  return (s === '—' || s === '-') ? '' : s;
+}
+function trackRowsOf(r){
+  return (r.tracks || []).map(normalizeTrack).filter(Boolean).map(([pos, title, dur])=>({pos: pos||'', title: title||'', dur: dur||''}));
+}
+function durSeconds(s){
+  const m = String(s||'').trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
+  if(!m) return 0;
+  return (+(m[1]||0))*3600 + (+m[2])*60 + (+m[3]);
+}
+function totalDurText(rows){
+  const total = rows.reduce((a,row)=>a+durSeconds(row.dur), 0);
+  if(!total) return '';
+  const h = Math.floor(total/3600), m = Math.floor((total%3600)/60), s = total%60;
+  return h ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2,'0')}`;
+}
+/* LP rows group by side letter (A1/B2), CDs by disc prefix (1-01) when a
+   release actually spans several discs; plain numbering stays one list. */
+function groupTracks(rows, kind){
+  if(!rows.length) return [];
+  if(kind === 'v'){
+    const re = /^(?:side\s*)?([A-D])(?:\s*\d+)?$/i;
+    const hits = rows.filter(x=>re.test(x.pos.trim()));
+    if(hits.length && hits.length >= Math.ceil(rows.length * .6)){
+      const map = new Map();
+      rows.forEach(row=>{
+        const m = row.pos.trim().match(re);
+        const key = m ? m[1].toUpperCase() : '';
+        if(!map.has(key)) map.set(key, []);
+        map.get(key).push(row);
+      });
+      return [...map.entries()].map(([k, rs])=>({
+        key: k, label: k ? L('Side '+k, k+' 面') : L('Other tracks','其他曲目'), rows: rs
+      }));
+    }
+  }
+  if(kind === 'cd'){
+    const re = /^(?:cd|disc)?\s*(\d+)\s*[-.]\s*(\d+)/i;
+    const hits = rows.map(x=>x.pos.trim().match(re)).filter(Boolean);
+    if(hits.length && hits.length >= Math.ceil(rows.length * .6)){
+      const nums = [...new Set(hits.map(m=>m[1]))];
+      if(nums.length > 1){
+        const map = new Map();
+        rows.forEach(row=>{
+          const m = row.pos.trim().match(re);
+          const key = m ? m[1] : '';
+          const pos = m ? m[2].padStart(2,'0') : row.pos;
+          if(!map.has(key)) map.set(key, []);
+          map.get(key).push(Object.assign({}, row, {pos}));
+        });
+        return [...map.entries()].map(([k, rs])=>({
+          key: k, label: k ? L('Disc '+k, '第 '+k+' 碟') : L('Other tracks','其他曲目'), rows: rs
+        }));
+      }
+      const cleaned = rows.map(row=>{
+        const m = row.pos.trim().match(re);
+        return m ? Object.assign({}, row, {pos: m[2].padStart(2,'0')}) : row;
+      });
+      return [{key:'all', label:'', rows:cleaned}];
+    }
+  }
+  return [{key:'all', label:'', rows}];
+}
+function trackRowHTML(row){
+  return `<div class="track${row.pos?'':' no-n'}">${row.pos?`<span class="n">${esc(row.pos)}</span>`:''}<span class="ttl">${esc(row.title)}</span><span class="dur mono">${esc(row.dur)}</span></div>`;
+}
+function tracklistPanelHTML(rows, kind){
+  const groups = groupTracks(rows, kind);
+  if(!groups.length) return '';
+  if(groups.length === 1) return `<div class="tracklist">${groups[0].rows.map(trackRowHTML).join('')}</div>`;
+  return `<div class="tl-groups">${groups.map(g=>`<section class="tl-col">
+      <div class="tl-col-h"><span>${esc(g.label)}</span><span>${g.rows.length} ${L('tracks','首')}</span></div>
+      <div class="tracklist">${g.rows.map(trackRowHTML).join('')}</div>
+    </section>`).join('')}</div>`;
+}
+function coverBackHTML(r){
+  const kind = fmtKind(r);
+  const rows = trackRowsOf(r);
+  const groups = groupTracks(rows, kind);
+  const n = rows.length;
+  const cls = [kind === 'cd' ? 'cd' : 'lp', n > 22 ? 'xdense' : n > 13 ? 'dense' : ''].filter(Boolean).join(' ');
+  const meta = [cleanMeta(r.year), cleanMeta(r.label), cleanMeta(r.catalog)].filter(Boolean).map(esc).join(' · ');
+  const foot = [cleanMeta(r.format), cleanMeta(r.size), cleanMeta(r.speed)].filter(Boolean).map(esc).join(' · ');
+  const right = [cleanMeta(r.condition), r.discogsId ? 'Discogs #'+esc(String(r.discogsId)) : ''].filter(Boolean).join(' · ');
+  const tracksHTML = n
+    ? `<div class="bk-groups${groups.length > 1 ? ' multi' : ''}">${groups.map(g=>`<div class="bk-group">
+        ${g.label?`<div class="bk-gl">${esc(g.label)}</div>`:''}
+        ${g.rows.map(row=>`<div class="bk-tr${row.pos?'':' no-pos'}">${row.pos?`<span class="bk-pos">${esc(row.pos)}</span>`:''}<span class="bk-ttl" title="${esc(row.title)}">${esc(row.title)}</span><span class="bk-dur">${esc(row.dur)}</span></div>`).join('')}
+      </div>`).join('')}</div>`
+    : `<div class="bk-empty"><b>${L('Tracklist to be added','曲目待补')}</b><span>${L('Edit the record to add tracks','编辑唱片即可补上曲目')}</span></div>`;
+  return `<div class="cover-back ${cls}">
+    <div class="bk-head">
+      <div class="bk-art">${esc(r.artist)}</div>
+      <div class="bk-title">${esc(r.title)}</div>
+      <div class="bk-meta">${meta || '&nbsp;'}</div>
+    </div>
+    <div class="bk-rule"></div>
+    <div class="bk-tracks">${tracksHTML}</div>
+    <div class="bk-foot">
+      <span>${foot || esc(cleanMeta(r.format) || r.format || '')}</span>
+      <span>${right || '&nbsp;'}</span>
+    </div>
+  </div>`;
+}
+function setAlbumTone(detail, pal){
+  if(!detail || !pal) return;
+  detail.style.setProperty('--cov-1', pal.c1);
+  detail.style.setProperty('--cov-2', pal.c2 || pal.c1);
+  detail.style.setProperty('--cov-ink', pal.acc || pal.c2 || pal.c1);
+  detail.classList.add('has-tone');
+}
+function initAlbumTone(id, root){
+  const detail = (root || document.querySelector('#app')).querySelector('.detail');
+  const r = byId(id);
+  if(!detail || !r) return;
+  const src = r.cover || SEED_COVERS[r.id] || '';
+  if(!src) return; /* generated cover already sets the tone vars from its palette */
+  const key = coverSig(r, src);
+  const cached = COVER_COLORS.get(key);
+  if(cached){ setAlbumTone(detail, cached); return; }
+  queueCoverColor(src, key, pal=>{
+    if(!detail.isConnected || detail.dataset.id !== id) return;
+    setAlbumTone(detail, pal);
+  });
+}
+function toggleAlbumFlip(stage){
+  if(!stage) return;
+  const on = !stage.classList.contains('is-flipped');
+  stage.classList.toggle('is-flipped', on);
+  const col = stage.closest('.art-col');
+  const btn = col && col.querySelector('.flip-btn');
+  if(btn){
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const label = btn.querySelector('span');
+    if(label) label.textContent = on ? L('View front cover','回到封面') : L('View back cover','查看封底');
+  }
+  stage.setAttribute('aria-label', on ? L('Flip to front cover','翻回封面') : L('Flip to back cover','查看封底'));
+  if(on) markFlipHintSeen();
+}
+/* first-time flip hint: shown until the first flip, remembered per browser */
+const FLIP_HINT_KEY = 'polydeck.plus.flipHint.v1';
+function flipHintDue(){
+  try{ return !localStorage.getItem(FLIP_HINT_KEY); }catch(e){ return false; }
+}
+function markFlipHintSeen(){
+  try{ localStorage.setItem(FLIP_HINT_KEY, '1'); }catch(e){}
+  document.querySelectorAll('.flip-hint').forEach(h=>h.remove());
+}
+
+function shelfOrder(){
+  /* earliest added first, so No. 001 is the oldest record on the shelf;
+     ties on addedAt fall back to the earliest purchase date */
+  const acq = r => {
+    const d = [];
+    if(r.purchasedAt) d.push(String(r.purchasedAt));
+    (r.copies||[]).forEach(c=>{ if(c && c.date) d.push(String(c.date)); });
+    return d.sort()[0] || '';
+  };
+  return owned().map((r,i)=>({ r, i, added:String(r.addedAt||''), bought:acq(r) }))
+    .sort((a,b)=> a.added.localeCompare(b.added) || a.bought.localeCompare(b.bought) || (a.i - b.i))
+    .map(x=>x.r);
+}
+function shelfNoText(r){
+  if(!r || r.wishlist) return '';
+  const list = shelfOrder(), i = list.findIndex(x=>x.id === r.id);
+  if(i < 0) return '';
+  const total = list.length, w = String(total).length;
+  return ` · No. ${String(i+1).padStart(w,'0')} / ${total}`;
+}
+function dashHTML(v){
+  return (v !== '' && v != null) ? esc(v) : '<span class="dash">—</span>';
+}
+
 /* one-off repair of lists written by the old fallback: it stored
    [line.slice(0,3), line, ''], and every further save pushed another
    “pos ” into the title */
@@ -1481,7 +1835,11 @@ const ICONS = {
   star:'<path d="m12 3 2.7 5.7 6.3.9-4.6 4.4 1.1 6.2-5.5-3-5.5 3 1.1-6.2L3 9.6l6.3-.9z"/>',
   spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
   more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
-  folder:'<path d="M4 7h6l2 2h8v10H4z"/>'
+  folder:'<path d="M4 7h6l2 2h8v10H4z"/>',
+  flip:'<path d="M4 9a8 8 0 0 1 13.5-3.5L20 8M20 4v4h-4M20 15a8 8 0 0 1-13.5 3.5L4 16M4 20v-4h4"/>',
+  expand:'<path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/>',
+  play:'<path d="M8 5v14l11-7z"/>',
+  pause:'<path d="M8 5v14M16 5v14"/>',
 };
 const icon = (n, sw=1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`;
 
@@ -1923,6 +2281,7 @@ function renderPage(route, key, vt){
   if(route.name==='home') heroInit(); else heroStop();
   updateStorageNote();
   applyLangPage();
+  if(route.name==='album') initAlbumTone(route.param);
   /* the transition already carries the eye across; stacking a second
      choreography on top of it reads as a glitch, so only one at a time */
   if(!vt && fresh){ stagger(app); countUp(app); }
@@ -3041,16 +3400,28 @@ function viewAlbum(id){
   const r = byId(id);
   if(!r) return `<div class="empty"><h3>Record not found</h3><a class="btn" href="#/collection">Back to collection</a></div>`;
   const tracks = (r.tracks||[]).length ? r.tracks : null;
+  const rows = trackRowsOf(r);
+  const kind = fmtKind(r);
+  const durText = totalDurText(rows);
   const pal = PALETTES[hash(r.artist+'|'+r.title) % PALETTES.length];
   const inLists = state.lists.filter(l=>l.ids.includes(r.id));
   const cs = copiesOf(r);
   const showCopies = cs.length > 1 || cs.some(c=>c.source||c.date||c.colour||c.serial||c.signed);
   return `<a class="back" href="#/collection">${icon('arrowL',2)} Collection</a>
-  <div class="detail" data-kind="${fmtKind(r)}">
-    <div>
-      <div class="art-stage">
+  <div class="detail" data-kind="${kind}" data-id="${esc(r.id)}" style="--cov-1:${pal[0]};--cov-2:${pal[1]};--cov-ink:${pal[1]}">
+    <div class="art-col">
+      <div class="art-stage ${kind==='tp'?'plainstage':'flipstage'}"${kind==='tp'?'':` tabindex="0" role="button" data-flip-toggle aria-label="${L('Flip to back cover','查看封底')}"`}>
         ${peekHTML(r,'disc-peek')}
-        <div class="sleeve" style="view-transition-name:rec-art">${coverHTML(r)}</div>
+        ${kind==='tp'
+          ? `<div class="sleeve" style="view-transition-name:rec-art">${coverHTML(r)}</div>`
+          : `<div class="flip">
+              <div class="face front"><div class="sleeve" style="view-transition-name:rec-art">${coverHTML(r)}</div></div>
+              <div class="face back">${coverBackHTML(r)}</div>
+            </div>`}
+      </div>
+      <div class="art-bar">
+        ${kind==='tp'?'':`<button class="flip-btn" type="button" data-flip-toggle aria-pressed="false">${icon('flip')} <span>${L('View back cover','查看封底')}</span></button>`}
+        ${kind==='tp'||!flipHintDue()?'':`<span class="flip-hint">${L('Click the sleeve to flip','点一下封套翻面')}</span>`}
       </div>
       <div class="detail-tags" style="margin-top:16px">
         <span class="chip on">${r.wishlist?'Wishlist':r.format}</span>
@@ -3061,7 +3432,7 @@ function viewAlbum(id){
       </div>
     </div>
     <div class="detail-body">
-      <span class="eyebrow">${r.wishlist?'On the hunt':'In the collection'}${r.catalog?' · '+esc(r.catalog):''}</span>
+      <span class="eyebrow">${r.wishlist?'On the hunt':'In the collection'}${shelfNoText(r)}${r.catalog?' · '+esc(r.catalog):''}</span>
       <h1>${esc(r.title)}</h1>
       <div class="artist-line">${esc(r.artist)}</div>
       <div class="detail-actions">
@@ -3071,14 +3442,14 @@ function viewAlbum(id){
         <button class="btn" data-act="del" data-id="${r.id}">${icon('trash')} Delete</button>
       </div>
       <div class="meta-grid" style="margin-top:20px">
-        <div class="meta-cell"><div class="k">Label</div><div class="v">${esc(r.label||'—')}</div></div>
-        <div class="meta-cell"><div class="k">Catalog</div><div class="v mono">${esc(r.catalog||'—')}${r.discogsId?` <a class="dg-link mono" style="font-size:10px" href="https://www.discogs.com/release/${esc(r.discogsId)}" target="_blank" rel="noopener" title="Discogs #${esc(r.discogsId)}">↗</a>`:''}</div></div>
+        <div class="meta-cell"><div class="k">Label</div><div class="v">${dashHTML(r.label)}</div></div>
+        <div class="meta-cell"><div class="k">Catalog</div><div class="v mono">${dashHTML(r.catalog)}${r.discogsId?` <a class="dg-link mono" style="font-size:10px" href="https://www.discogs.com/release/${esc(r.discogsId)}" target="_blank" rel="noopener" title="Discogs #${esc(r.discogsId)}">↗</a>`:''}</div></div>
         <div class="meta-cell"><div class="k">Format</div><div class="v">${esc(r.size? r.format+' · '+r.size : r.format)}</div></div>
-        <div class="meta-cell"><div class="k">Speed</div><div class="v">${esc(r.speed||'—')}</div></div>
-        <div class="meta-cell"><div class="k">Condition</div><div class="v">${esc(r.condition||'—')}</div></div>
-        <div class="meta-cell"><div class="k">Added</div><div class="v">${r.addedAt?dateFmt(r.addedAt):'—'}</div></div>
+        <div class="meta-cell"><div class="k">Speed</div><div class="v">${dashHTML(r.speed)}</div></div>
+        <div class="meta-cell"><div class="k">Condition</div><div class="v">${dashHTML(r.condition)}</div></div>
+        <div class="meta-cell"><div class="k">Added</div><div class="v">${r.addedAt?dateFmt(r.addedAt):'<span class="dash">—</span>'}</div></div>
         <div class="meta-cell"><div class="k">Copies</div><div class="v mono">×${qtyOf(r)}</div></div>
-        <div class="meta-cell"><div class="k">Paid${qtyOf(r)>1?' / copy':''}</div><div class="v mono">${costOf(r)?money(avgOf(r)):'—'}</div></div>
+        <div class="meta-cell"><div class="k">Paid${qtyOf(r)>1?' / copy':''}</div><div class="v mono">${costOf(r)?money(avgOf(r)):'<span class="dash">—</span>'}</div></div>
         <div class="meta-cell"><div class="k">Est. value</div><div class="v mono" style="color:var(--acc-1)">${money(valOf(r))}${(r.value!==''&&r.value!=null&&+r.value>0)?'':(costOf(r)?` <span class="faint" style="font-size:10px;font-weight:600">${L('from paid','按入手价')}</span>`:'')}</div></div>
       </div>
       ${showCopies?`<div class="copies-card">
@@ -3102,10 +3473,10 @@ function viewAlbum(id){
           ${cs.map((c,i)=>`<div class="cp-row body">
             <span class="idx mono">${String(i+1).padStart(2,'0')}</span>
             <b class="paid mono ta-r">${c.price?money(c.price):'—'}</b>
-            <span class="ttl" title="${esc(c.colour||'')}">${esc(c.colour||'—')}</span>
-            <span class="mono${c.serial?'':' faint'}">${esc(c.serial||'—')}</span>
-            <span class="ttl" title="${esc(c.source||'')}">${esc(c.source||'—')}</span>
-            <span class="mono faint">${c.date?dateFmt(c.date):'—'}</span>
+            <span class="ttl" title="${esc(c.colour||'')}">${dashHTML(c.colour)}</span>
+            <span class="mono${c.serial?'':' faint'}">${dashHTML(c.serial)}</span>
+            <span class="ttl" title="${esc(c.source||'')}">${dashHTML(c.source)}</span>
+            <span class="mono faint">${c.date?dateFmt(c.date):'<span class="dash">—</span>'}</span>
             <span class="ta-c${c.signed?' tick':' faint'}">${c.signed?'✓':'—'}</span>
           </div>`).join('')}
         </div>
@@ -3119,10 +3490,10 @@ function viewAlbum(id){
       <div class="hr"></div>
       <div class="row" style="justify-content:space-between;margin-bottom:8px">
         <h2 class="sec" style="font-size:20px">Tracklist</h2>
-        <span class="faint" style="font-size:11px">${tracks? tracks.length+' tracks':'—'}</span>
+        <span class="faint" style="font-size:11px">${tracks ? `${rows.length} ${L('tracks','首')}${durText?' · '+durText:''}` : '—'}</span>
       </div>
-      ${tracks? `<div class="tracklist">${tracks.map(trackLineHTML).join('')}</div>`
-        : `<p class="sub" style="font-size:13px">No tracklist stored for this pressing. Edit the record and paste one line per track — <span class="mono">A1 Title 3:45</span>.</p>`}
+      ${tracks ? tracklistPanelHTML(rows, kind)
+        : `<p class="sub" style="font-size:13px">${L('No tracklist stored for this pressing. Edit the record and paste one line per track — <span class="mono">A1 Title 3:45</span>.','这张唱片还没有保存曲目。编辑唱片，每行一首粘贴即可 — <span class="mono">A1 曲名 3:45</span>。')}</p>`}
       ${r.notes?`<div class="hr"></div><h3 style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:800;margin-bottom:8px">Notes</h3><p class="sub" style="font-size:13.5px;line-height:1.7;margin:0">${esc(r.notes)}</p>`:''}
     </div>
   </div>`;
@@ -3211,7 +3582,7 @@ function viewSettings(){
         <button class="btn file-btn">${icon('upload')} Import CSV<input type="file" accept=".csv,text/csv" data-import-csv></button>
         <button class="btn" data-act="csv-template">${icon('download')} CSV template</button>
       </div>
-      <p class="faint" style="font-size:11.5px;line-height:1.65;margin:12px 0 0">${L('The CSV needs a header row. <b>artist</b> and <b>title</b> are required; <b>format</b> takes Vinyl, CD or Cassette; <b>signed</b> takes yes or no; <b>copies</b> stores several purchases as price@shop@date, separated by semicolons. Download the template for a filled example.','CSV 需要一行表头。<b>artist</b> 与 <b>title</b> 必填；<b>format</b> 填 Vinyl、CD 或 Cassette；<b>signed</b> 填 yes 或 no；<b>copies</b> 用来记录多份购入，格式为「价格@渠道@日期」，多份用分号隔开。下载模板可以看到填好的示例。')}</p>
+      <p class="faint" style="font-size:11.5px;line-height:1.65;margin:12px 0 0">${L('The CSV needs a header row. <b>artist</b> and <b>title</b> are required; <b>format</b> takes Vinyl, CD or Cassette; <b>signed</b> takes yes or no; <b>copies</b> stores several purchases as price@shop@date, separated by semicolons. Optional <b>cover</b> takes an image URL or data URL; <b>discogsId</b> adds the Discogs link. Download the template for a filled example.','CSV 需要一行表头。<b>artist</b> 与 <b>title</b> 必填；<b>format</b> 填 Vinyl、CD 或 Cassette；<b>signed</b> 填 yes 或 no；<b>copies</b> 用来记录多份购入，格式为「价格@渠道@日期」，多份用分号隔开。可选 <b>cover</b> 列可直接放图片链接或 data URL 批量带封面导入；<b>discogsId</b> 用来保留 Discogs 链接。下载模板可以看到填好的示例。')}</p>
       <div class="hr"></div>
       <div class="row" style="justify-content:space-between"><span class="sub" style="font-size:12.5px">Records</span><b class="mono">${s.records.length}</b></div>
       <div class="row" style="justify-content:space-between;margin-top:8px"><span class="sub" style="font-size:12.5px">Lists</span><b class="mono">${s.lists.length}</b></div>
@@ -3889,6 +4260,12 @@ document.addEventListener('click', e=>{
   }
   if(t.closest('[data-close]')){ closeModal(); return; }
 
+  const flipEl = t.closest('[data-flip-toggle]');
+  if(flipEl){
+    const stage = flipEl.classList.contains('art-stage') ? flipEl : flipEl.closest('.art-col')?.querySelector('.art-stage');
+    if(stage){ toggleAlbumFlip(stage); return; }
+  }
+
   const pick = t.closest('[data-pick]');
   if(pick){
     e.stopPropagation();
@@ -4307,7 +4684,7 @@ function importJSON(file){
         value:(r.value==='' || r.value==null) ? '' : (+r.value||0),
         addedAt:normDate(r.addedAt), colour:r.colour||'', serial:r.serial||'', signed:!!r.signed,
         purchasedAt:r.purchasedAt||'',
-        notes:r.notes||'', tracks:(Array.isArray(r.tracks)?r.tracks:[]).map(normalizeTrack).filter(Boolean), cover:r.cover||'', wishlist:!!r.wishlist
+        notes:r.notes||'', tracks:(Array.isArray(r.tracks)?r.tracks:[]).map(normalizeTrack).filter(Boolean), cover:r.cover||'', discogsId:r.discogsId||'', wishlist:!!r.wishlist
         };
         /* only carry `copies` when the backup really had it — old files have no
            such key and must keep the single-copy fallback in copiesOf */
@@ -4352,7 +4729,9 @@ const CSV_FIELDS = {
   value:['value','est value','estimate','估值','估价','市场价'],
   copies:['copies','购入记录','购买记录','副本'],
   tracks:['tracks','tracklist','曲目','曲目表'],
-  notes:['notes','note','备注','说明','笔记']
+  notes:['notes','note','备注','说明','笔记'],
+  cover:['cover','cover image','coverimage','cover url','cover_url','封面','封面图','封面图片','封面链接','封面url'],
+  discogsId:['discogsid','discogs_id','discogs_release_id','discogs release id','discogs']
 };
 const CSV_HEAD = ['artist','title','year','genre','format','label','catalog','size','speed','condition',
   'colour','serial','signed','rating','price','value','copies','notes','tracks'];
@@ -4448,7 +4827,9 @@ function csvToRecords(text){
       copies,
       notes: pick(cols,'notes'),
       tracks: pick(cols,'tracks') ? pick(cols,'tracks').split(/\r?\n/).map(parseTrackLine).filter(Boolean) : [],
-      cover:'', wishlist:false,
+      cover: pick(cols,'cover'),
+      discogsId: pick(cols,'discogsId'),
+      wishlist:false,
       addedAt: new Date().toISOString().slice(0,10)
     });
   });
@@ -4487,23 +4868,50 @@ function artTipEl(){
   artTipState.el = el;
   return el;
 }
+function mediaTag(f){
+  const s = String(f||'').trim(), low = s.toLowerCase();
+  if(/vinyl|\blp\b|黑胶/.test(low)) return {code:'LP', cls:'lp'};
+  if(/cassette|\bct\b|\btape\b|磁带/.test(low)) return {code:'CT', cls:'ct'};
+  if(/\bcd\b|compact disc/.test(low)) return {code:'CD', cls:'cd'};
+  return {code:(s||'—').slice(0,3).toUpperCase(), cls:''};
+}
 function artTipHTML(a){
   const one = L('copy','份'), many = L('copies','份');
-  const rows = a.items.map(it=>`<div class="ti">
-      <span class="t">${esc(it.title)}${it.year ? ` <span class="m">· ${esc(it.year)}</span>` : ''}</span>
+  const rows = a.items.map(it=>{
+    const fm = mediaTag(it.format);
+    return `<div class="ti">
+      <span class="t"><span class="fm ${fm.cls}" title="${esc(it.format || fm.code)}">${fm.code}</span><span class="ttl">${esc(it.title)}</span>${it.year ? `<span class="m">· ${esc(it.year)}</span>` : ''}</span>
       <span class="c">${money(it.cost)}<em>${it.qty} ${it.qty===1 ? one : many}</em></span>
-    </div>`).join('');
+    </div>`;
+  }).join('');
   return `<div class="th"><b>${esc(a.artist)}</b><span>${money(a.total)}</span></div>
     ${rows}
     <div class="tf"><span>${a.items.length} ${L(a.items.length===1?'record':'records','张唱片')}</span><span>${a.copies} ${L('copies','份')} · ${L('total paid','合计')} ${money(a.total)}</span></div>`;
 }
+const ART_TIP_W = 422;
+let artTipCtx = null;
+function artTipSubWidth(row){
+  const sub = row.querySelector('.nm span');
+  if(!sub) return 0;
+  const cs = getComputedStyle(sub);
+  if(!artTipCtx) artTipCtx = document.createElement('canvas').getContext('2d');
+  artTipCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  return artTipCtx.measureText(L('999 records · 999 copies','999 张唱片 · 999 份')).width;
+}
 function artTipPlace(row){
   const el = artTipState.el; if(!el) return;
   const r = row.getBoundingClientRect();
-  const w = el.offsetWidth || 308, h = el.offsetHeight || 140, pad = 12;
-  let left = r.right + 14;
-  if(left + w > window.innerWidth - pad) left = r.left - w - 14;
-  if(left < pad) left = Math.max(pad, Math.min(window.innerWidth - w - pad, r.left));
+  const w = ART_TIP_W, h = el.offsetHeight || 140, pad = 12;
+  const nm = row.querySelector('.nm');
+  let left;
+  if(nm){
+    left = nm.getBoundingClientRect().left + artTipSubWidth(row) + 14;
+    left = Math.max(pad, Math.min(left, window.innerWidth - w - pad));
+  } else {
+    left = r.right + 14;
+    if(left + w > window.innerWidth - pad) left = r.left - w - 14;
+    if(left < pad) left = Math.max(pad, Math.min(window.innerWidth - w - pad, r.left));
+  }
   let top = r.top + r.height/2 - h/2;
   top = Math.max(pad + 4, Math.min(top, window.innerHeight - h - pad));
   el.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
@@ -4544,6 +4952,16 @@ document.addEventListener('focusout', e=>{
 });
 window.addEventListener('scroll', ()=>{ if(artTipState.row) artTipPlace(artTipState.row); }, {passive:true});
 window.addEventListener('resize', artTipHide);
+
+document.addEventListener('keydown', e=>{
+  if(e.defaultPrevented) return;
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const target = e.target && e.target.closest ? e.target : null;
+  const stage = target && target.closest('.art-stage.flipstage');
+  if(!stage || target !== stage) return;
+  e.preventDefault();
+  toggleAlbumFlip(stage);
+});
 
 window.addEventListener('hashchange', render);
 render();
