@@ -1,9 +1,12 @@
-# Polydeck · 聚盘
+# Polydeck_Plus · 聚盘 Plus
 
-把实体唱片收藏放回架上的单文件黑胶收藏本。唱片、副本、心愿单、清单、估值和偏好全部存在浏览器 `localStorage` 里，不需要服务器、不需要账号，双击 HTML 就能用。
+把实体唱片收藏放回架上的单文件黑胶收藏本。唱片、副本、心愿单、清单、估值和偏好全部保存在浏览器本机的 IndexedDB 中，封面以 Blob 独立存储；不需要服务器、不需要账号，双击 HTML 就能用。
 
-- 在线体验：`https://angoe.github.io/polydeck/`（开启 GitHub Pages 后替换为实际地址）
-- 下载使用：到 Releases 下载 `Polydeck.html`，双击用浏览器打开
+- 在线体验：`https://angoe.github.io/polydeck/`
+- 下载使用：到 Releases 下载 `Polydeck_Plus.html`（v2.0.0 起），双击用浏览器打开
+
+> ⚠️ **从旧版（Polydeck v1.x）升级前，请先备份原始 JSON**：用旧版打开 → 设置 → Your data → Export JSON，保存完整备份。
+> 新版首次打开会自动把旧版本地数据迁移到 IndexedDB 并清除旧存储；如需回退旧版，只能凭这份 JSON 重新导入。迁移完成后也建议再到新版导出一次 JSON 留档。
 
 ## 功能
 
@@ -11,25 +14,28 @@
 - **专辑详情**：点击封套翻到自动排版的封底（LP 按 A/B 面、CD 按 Disc 分栏），封面取色点缀，桌面宽屏封套吸顶，收藏序号随总数自动变位
 - **书脊视图**：45px × 600px 模拟架上唱片，单排 24 张，窄屏横向滚动
 - **封面取色**：从封面用 Median Cut + Vibrant 提取主色，自动校验文字对比度与色相区分，生成书脊配色
-- **统计与估值**：收藏总估值、花费、最贵唱片 Top 3、艺人花费排行，货币可切换
+- **统计与估值**：Bento 布局统计页，含收藏总估值、花费、最贵唱片 Top 3、按月花费走势（悬停提示 + 拖动滚动条）、年代 / 流派 / 格式 / 评分分布、艺人花费排行，货币可切换
+- **动效**：封面环境背景与强调色派生、共享元素 View Transition、悬停胶囊、指针倾斜与高光、占位 shimmer，遵循系统「减少动态效果」
 - **心愿单与清单**：心愿单记录想收的唱片，自定义清单做主题归档
 - **Discogs 填充**：可选填个人 Access Token，在添加唱片时搜索并自动填入封面、厂牌、目录号、曲目
-- **导入导出**：JSON 完整备份 / 恢复，CSV 批量导入（支持封面与 Discogs ID 列）
+- **导入导出**：JSON 完整备份 / 恢复（与旧版格式互相兼容），CSV 批量导入（支持封面与 Discogs ID 列）
 - **外观**：午夜 / 日光主题、五种强调色、轮播速度、减少特效（低配设备模式）
 - **中英双语**：中文界面下菜单栏主副标题可自定义
-- **演示数据**：内嵌 49 张封面，首次打开自带演示收藏，可随时恢复或清空
+- **演示数据**：内嵌 49 张 WebP 封面，首次打开自带演示收藏，可随时恢复或清空
 
 ## 快速开始
 
-1. 下载 `index.html`（或 Releases 中的 `Polydeck.html`）
+1. 下载 `Polydeck_Plus.html`（Releases）或 `index.html`
 2. 双击用 Chrome / Edge / Safari / Firefox 等现代浏览器打开
-3. 数据自动保存在当前浏览器的 `localStorage`（键名 `dvinyl.local.v1`）
-4. 动手清理站点数据或更换设备前，到 **设置 → Your data → Export JSON** 导出备份
+3. 数据自动保存在当前浏览器的 IndexedDB（数据库名 `polydeck`）
+4. 旧版数据会在首次打开时自动迁移；**升级前请先按上方提示导出旧版 JSON 备份**
+5. 清理浏览器站点数据或更换设备前，到 **设置 → Your data → Export JSON** 导出备份
 
 ## 数据与隐私
 
-- 全部收藏数据、偏好设置只存在本机浏览器，不上传任何服务器
-- Discogs Token 只保存在本机 `localStorage`，不会写入导出的 JSON
+- 全部收藏数据、偏好设置只存在本机浏览器的 IndexedDB 中，不上传任何服务器
+- 封面以 Blob 形式存放在 IndexedDB 的 `covers` 仓库，不写入导出的元数据；JSON 导出时会自动转回 base64，格式与旧版一致
+- Discogs Token 只保存在本机浏览器，不会写入导出的 JSON
 - 只有你主动使用 Discogs 搜索时才会访问 `api.discogs.com`
 - 内嵌封面仅用于演示；专辑封面版权归各自厂牌与艺人所有
 
@@ -49,10 +55,12 @@ LICENSE       MIT 协议
 - 现代 Chromium / Firefox / Safari
 - 部分进阶动效使用 View Transitions 与滚动驱动动画，不支持时会自动降级
 - 低配设备可在设置里打开「减少特效」
+- 需要 IndexedDB；不可用时（如极端隐私设置）会降级为内存模式并在页面底部提示，不会白屏
 
 ## 已知限制
 
 - 数据不跨浏览器、跨设备同步；迁移请用 JSON 导出 / 导入
+- 数据按浏览器「源」隔离：本地双击（`file://`）与在线版（`https://angoe.github.io/polydeck/`）互不可见，切换入口需通过 JSON 导入
 - 清除浏览器站点数据会清空本地收藏，请提前备份
 - GitHub Pages 仅托管静态页面，不提供账号或云同步
 
