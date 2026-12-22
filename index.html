@@ -5108,6 +5108,12 @@ function closeModal(){
   /* let the close paint land before the carousel starts churning again */
   heroCar.wakeT = setTimeout(heroWake, 120);
 }
+function dismissModalForNav(){
+  const box = $('#modals'); if(!box || !box.querySelector('.overlay')) return;
+  clearTimeout(closeModal.t); clearTimeout(heroCar.wakeT);
+  box.innerHTML = '';
+  lockScroll(false);
+}
 function openModal(html){
   clearTimeout(heroCar.wakeT);
   $('#modals').innerHTML = `<div class="overlay" data-overlay><div class="sheet">${html}</div></div>`;
@@ -5142,6 +5148,15 @@ function recordForm(r, presetWish){
   const srcPref = metaSrc === 'discogs' ? 'discogs' : 'apple';
   const dgPh = L('Search Discogs — artist, album, barcode, catalog no.','在 Discogs 搜索 —— 艺人、专辑、条码、目录号');
   const apPh = L('Search Apple Music — artist, album','在 Apple Music 搜索 —— 艺人、专辑');
+  /* keep a stored value that sits outside the preset list as its own option so
+     editing never silently swaps it for the first entry */
+  const enumOpts = (list, cur) => cur && !list.includes(cur) ? [cur].concat(list) : list;
+  const genreVal = r.genre || '';
+  const fmtVal = r.format || 'Vinyl';
+  const condVal = r.condition || '';
+  const genreOpts = enumOpts(GENRES, genreVal);
+  const fmtOpts = enumOpts(FORMATS, fmtVal);
+  const condOpts = enumOpts(CONDITIONS, condVal);
   return `<form data-form="record">
     <div class="sheet-head"><h3>${isNew?'Add a record':'Edit record'}</h3><div class="grow"></div>
       <button type="button" class="icon-btn" data-close>${icon('x')}</button></div>
@@ -5187,10 +5202,10 @@ function recordForm(r, presetWish){
         <div><label class="fld">Artist</label><input class="inp" name="artist" required value="${esc(r.artist||'')}" placeholder="Miles Davis"></div>
         <div><label class="fld">Title</label><input class="inp" name="title" required value="${esc(r.title||'')}" placeholder="Kind of Blue"></div>
         <div><label class="fld">Year</label><input class="inp" name="year" type="number" min="1900" max="2030" value="${r.year||''}" placeholder="1959"></div>
-        <div><label class="fld">Genre</label><select class="sel" name="genre">${GENRES.map(g=>`<option value="${g}" ${r.genre===g?'selected':''}>${g}</option>`).join('')}</select></div>
+        <div><label class="fld">Genre</label><select class="sel" name="genre"><option value="" ${genreVal?'':'selected'}>—</option>${genreOpts.map(g=>`<option value="${esc(g)}" ${genreVal===g?'selected':''}>${esc(g)}</option>`).join('')}</select></div>
         <div><label class="fld">Label</label><input class="inp" name="label" value="${esc(r.label||'')}" placeholder="Columbia"></div>
         <div><label class="fld">Catalog no.</label><input class="inp" name="catalog" value="${esc(r.catalog||'')}" placeholder="CS 8163"></div>
-        <div><label class="fld">Format</label><select class="sel" name="format">${FORMATS.map(f=>`<option value="${f}" ${r.format===f?'selected':''}>${f}</option>`).join('')}</select></div>
+        <div><label class="fld">Format</label><select class="sel" name="format">${fmtOpts.map(f=>`<option value="${esc(f)}" ${fmtVal===f?'selected':''}>${esc(f)}</option>`).join('')}</select></div>
         <div><label class="fld">Size / speed</label><div class="row" style="gap:8px">
           <select class="sel" name="size" ${noDisc?'disabled':''}>
             <option value="">—</option>
@@ -5201,7 +5216,7 @@ function recordForm(r, presetWish){
             ${speedOpts.map(o=>`<option value="${esc(o)}" ${spVal===o?'selected':''}>${esc(o)}</option>`).join('')}
           </select>
         </div></div>
-        <div><label class="fld">Condition</label><select class="sel" name="condition">${CONDITIONS.map(c=>`<option value="${c}" ${r.condition===c?'selected':''}>${c}</option>`).join('')}</select></div>
+        <div><label class="fld">Condition</label><select class="sel" name="condition"><option value="" ${condVal?'':'selected'}>—</option>${condOpts.map(c=>`<option value="${esc(c)}" ${condVal===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
         <div><label class="fld">Rating</label>
           <div class="stars stars-field" data-edit-stars>
             <input type="hidden" name="rating" value="${+r.rating||0}">
@@ -6448,7 +6463,15 @@ document.addEventListener('click', e=>{
 /* view switch + filters */
 document.addEventListener('click', e=>{
   const v = e.target.closest('[data-view]');
-  if(v){ state.prefs.view = v.dataset.view; if(state.prefs.view==='shelf') resetCoverFailures(); save(); render(); return; }
+  if(v){
+    state.prefs.view = v.dataset.view;
+    if(state.prefs.view==='shelf') resetCoverFailures();
+    if(location.hash.includes('?')){
+      const cur = (history.state && typeof history.state === 'object') ? history.state : {};
+      history.replaceState(cur, '', '#/collection');
+    }
+    save(); render(); return;
+  }
 
   const sw = e.target.closest('[data-swatches] [data-accent]');
   if(sw && sw !== document.documentElement){ state.prefs.accent = sw.dataset.accent; save(); render(); return; }
@@ -6579,9 +6602,9 @@ document.addEventListener('submit', e=>{
     cover: get('cover'),
     appleCover: get('appleCover'),
     appleMeta: (()=>{ const raw = get('appleMeta'); if(!raw) return null; try{ const m = JSON.parse(raw); return m && typeof m === 'object' ? m : null; }catch(e){ return null; } })(),
-    /* the Apple-cover switch is a record property: keep it when an existing
-       record is saved, but a fresh record starts with the default cover */
-    appleCoverOn: !!(get('appleCover') && prev && (prev.appleCoverOn !== undefined ? prev.appleCoverOn : !!prev.appleCover)),
+    /* a new Apple cover is meant to be seen: a fresh record starts with it on,
+       an existing one keeps its switch unless the cover itself was replaced */
+    appleCoverOn: !!(get('appleCover') && (!prev || get('appleCover') !== (prev.appleCover || '') || (prev.appleCoverOn !== undefined ? prev.appleCoverOn : !!prev.appleCover))),
     appleTried: !!(get('appleCover') || (prev && prev.appleTried)),
     discogsId: get('discogsId')||'',
     wishlist: get('wishlist')==='1'
@@ -7023,7 +7046,7 @@ document.addEventListener('keydown', e=>{
   toggleAlbumFlip(stage);
 });
 
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', ()=>{ dismissModalForNav(); render(); });
 boot();
 
 /* keep generated sleeves crisp on resize */

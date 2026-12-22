@@ -3,7 +3,7 @@
 把实体唱片收藏放回架上的单文件黑胶收藏本。唱片、副本、心愿单、清单、估值和偏好全部保存在浏览器本机的 IndexedDB 中，封面以 Blob 独立存储；不需要服务器、不需要账号，双击 HTML 就能用。
 
 - 在线体验：`https://angoe.github.io/polydeck/`
-- 下载使用：到 Releases 下载 `Polydeck_Plus.html`（v2.0.0 起），双击用浏览器打开
+- 下载使用：到 Releases 下载 `Polydeck_Plus.html`（v2.0.1 起），双击用浏览器打开
 
 > ⚠️ **从旧版（Polydeck v1.x）升级前，请先备份原始 JSON**：用旧版打开 → 设置 → Your data → Export JSON，保存完整备份。
 > 新版首次打开会自动把旧版本地数据迁移到 IndexedDB 并清除旧存储；如需回退旧版，只能凭这份 JSON 重新导入。迁移完成后也建议再到新版导出一次 JSON 留档。

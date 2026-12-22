@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-21 — Polydeck_Plus v2.0.1：表单、封面开关与路由交互修复
+
+> ⚠️ **升级前请先备份原始 JSON**：用旧版打开 → 设置 → Your data → Export JSON，保存一份完整备份。
+> 从 v1.x 升级时，首次启动仍会自动迁移旧 localStorage 数据到 IndexedDB；如需回退旧版，只能凭这份 JSON 重新导入。
+
+### 修复
+
+- **编辑表单保留列表外的已存值**：Genre / Format / Condition 下拉框遇到不在预设列表中的已存值（如 `Blues`、`Sealed`、`Reel-to-Reel`）时，会将其作为额外选项保留并选中，不再回落覆盖为第一项；Condition 增加空值占位「—」。
+- **新建表单不再默认 Jazz**：Genre 增加空占位「—」，未选择流派时保存为 `Other`。
+- **Apple Music 封面显示**：新建唱片时已获取的 Apple 封面保存后立即生效；已有唱片保持原有显示 / 隐藏开关，仅在替换为新封面时自动切回显示。
+- **视图切换失效**：从 `#/collection?view=shelf` 进入后切换 Grid / Shelf / Table 会清除 URL 查询参数，不再被旧 `?view=` 覆盖。
+- **弹窗随路由关闭**：通过 hash 导航或浏览器前进 / 后退离开页面时，立即移除弹窗遮罩并解除页面滚动锁定。
+
+---
+
 ## 2026-12-21 — Polydeck_Plus v2.0.0：统计重构、视觉动效升级与 IndexedDB 存储
 
 > ⚠️ **升级前请先备份原始 JSON**：用旧版打开 → 设置 → Your data → Export JSON，保存一份完整备份。
