@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-31 — Polydeck_Pro v3.0.1：演示盘面样式与多 LP 示例、README 界面截图
+
+> ⚠️ **升级前请先备份原始 JSON**：用旧版打开 → **设置 → Your data → Export JSON**，保存一份完整备份。
+
+本版为演示数据与文档更新，不改变数据结构，已有收藏与偏好不受影响。
+
+## 本版内容
+
+### 演示数据
+- 10 张演示唱片预置黑胶盘面：覆盖全部 12 种样式（经典黑胶、纯色、透明、泼溅、旋涡、条纹、烟熏、双拼、金属、银河、液体填充、图案唱片）与 1 LP / 2 LP / 3 LP / 4 LP（Deluxe Box）四种张数；首次打开或「恢复演示收藏」即可直接查看盘面与「编辑样式」。
+- 演示中 `good kid, m.A.A.d city` 设为 3LP、`Bitches Brew` 设为 4LP，两条备注同步更新。
+
+### 文档
+- README 新增「界面预览」：8 张截图（首页扇形 Hero、收藏网格 / 书架、专辑详情盘面检视、3 LP 编辑样式、统计、设置、日光模式），图片存放于 `docs/screenshots/`。
+- 应用内使用说明同步演示数据描述。
+
+**完整更新日志**：见仓库 [CHANGELOG.md](https://github.com/angoe/polydeck/blob/main/CHANGELOG.md)。
+
+---
+
 ## 2026-12-31 — Polydeck_Pro v3.0.0：黑胶检视台、扇形 Hero 轮播、盘面样式与十种强调色
 
 > ⚠️ **升级前请先备份原始 JSON**：用旧版打开 → **设置 → Your data → Export JSON**，保存一份完整备份。

@@ -3,7 +3,7 @@
 把实体唱片收藏放回架上的单文件黑胶收藏本。唱片、副本、心愿单、清单、估值和偏好全部保存在浏览器本机的 IndexedDB 中，封面以 Blob 独立存储；不需要服务器、不需要账号，双击 HTML 就能用。
 
 - 在线体验：`https://angoe.github.io/polydeck/`
-- 下载使用：到 Releases 下载 `Polydeck_Pro.html`（v3.0.0 起），双击用浏览器打开
+- 下载使用：到 Releases 下载 `Polydeck_Pro.html`（v3.0.1 起），双击用浏览器打开
 - 上一代版本：`Polydeck_Plus.html`（v2.0.x）；Pro 为正式升级版，相对 Plus 的变更见 [CHANGELOG.md](CHANGELOG.md)
 
 > ⚠️ **升级前请先备份原始 JSON**：用旧版打开 → 设置 → Your data → Export JSON，保存完整备份。
@@ -25,7 +25,25 @@
 - **外观**：午夜 / 日光主题、十种强调色（Indigo / Cyan / Amber / Rose / Emerald / Brass / Cobalt / Coral / Lime / Orchid）、轮播速度四档（悠缓 2s / 标准 1.5s / 轻快 1s / 急速 0.5s 一张）、减少特效（低配设备模式）
 - **首页大标题**：自定义 Hero 两行文案（主标题 / 强调行），留空使用默认
 - **中英双语**：中文界面下菜单栏主副标题可自定义
-- **演示数据**：内嵌 49 张 WebP 封面，首次打开自带演示收藏，可随时恢复或清空
+- **演示数据**：内嵌 49 张 WebP 封面，首次打开自带演示收藏；其中 10 张示例预置了 1–4 LP 与全部 12 种黑胶盘面样式，可直接体验盘面与「编辑样式」
+
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/01-hero.webp" alt="首页：扇形 Hero 轮播" width="100%">
+</p>
+
+| 收藏 · 网格视图 | 收藏 · 书架视图 |
+|:--:|:--:|
+| ![收藏 · 网格视图](docs/screenshots/02-collection.webp) | ![收藏 · 书架视图](docs/screenshots/03-shelf.webp) |
+| **专辑详情 · 盘面检视**（2 LP：泼溅 / 银河） | **编辑页 · 黑胶样式**（3 LP · 12 种样式可选） |
+| ![专辑详情 · 盘面检视](docs/screenshots/04-detail.webp) | ![编辑页 · 黑胶样式](docs/screenshots/05-vinyl.webp) |
+| **统计 · 数据** | **设置 · 十强调色与首页大标题** |
+| ![统计 · 数据](docs/screenshots/06-stats.webp) | ![设置 · 十强调色与首页大标题](docs/screenshots/07-settings.webp) |
+| **日光模式** | |
+| ![日光模式首页](docs/screenshots/08-daylight.webp) | |
+
+> 以上截图来自 Polydeck_Pro v3.0.1 的中文界面与内置演示收藏（10 张示例唱片预置了 1–4 LP、12 种盘面样式）。
 
 ## 快速开始
 

@@ -2177,7 +2177,7 @@ html[data-lang="zh"] .cv-sum-lab{font-size:11px;letter-spacing:.02em}
 ## 1. 第一次打开
 
 - 双击 `Polydeck_Pro.html`，推荐新版 Chrome、Edge 或 Safari。
-- 第一次打开自带 12 张演示唱片，方便先看效果。「设置 → Restore demo shelf」可以恢复演示数据，「Clear everything」全部清空。
+- 第一次打开自带 49 张演示唱片，方便先看效果；其中 10 张预置了 1–4 LP 与 12 种黑胶盘面样式（泼溅、银河、图案唱片、金属等），可直接在详情页查看盘面、在编辑页查看「编辑样式」。「设置 → Restore demo shelf」可以恢复演示数据，「Clear everything」全部清空。
 - 右上角头像进设置；导航栏是 首页 / 收藏 / 心愿 / 清单 / 统计 五个入口。
 
 三个快捷键，在任何页面都能用：
@@ -3649,7 +3649,7 @@ const SEED = [
   ['Prince','Purple Rain',1984,'Warner Bros.','1-25110','Pop','Vinyl','12"','33⅓','VG+',4,26,75,'2019-02-14','2019-02-18',''],
   ['Nas','Illmatic',1994,'Columbia','C 57684','Hip Hop','Vinyl','12"','33⅓','NM',5,60,160,'2020-08-27','2020-09-03',''],
   ['Madvillain','Madvillainy',2004,'Stones Throw','STH2065','Hip Hop','Vinyl','12"','33⅓','NM',5,55,180,'2021-05-08','2021-05-14',''],
-  ['Kendrick Lamar','good kid, m.A.A.d city',2012,'Top Dawg','TDE-IP-101','Hip Hop','Vinyl','12"','33⅓','NM',5,40,120,'2022-03-11','2022-03-17','2LP, still sealed when I bought it.'],
+  ['Kendrick Lamar','good kid, m.A.A.d city',2012,'Top Dawg','TDE-IP-101','Hip Hop','Vinyl','12"','33⅓','NM',5,40,120,'2022-03-11','2022-03-17','3LP deluxe, still sealed when I bought it.'],
   ['Joni Mitchell','Blue',1971,'Reprise','MS 2038','Folk','Vinyl','12"','33⅓','VG+',5,45,140,'2019-10-02','2019-10-09',''],
   ['Jeff Buckley','Grace',1994,'Columbia','C 66213','Rock','Vinyl','12"','33⅓','VG+',5,65,180,'2020-12-12','2020-12-18',''],
   ['The Beatles','Revolver',1966,'Parlophone','PMC 7009','Rock','Vinyl','12"','33⅓','VG',4,60,170,'2023-01-20','2023-01-28','Mono. Some surface noise on side B.'],
@@ -3657,7 +3657,7 @@ const SEED = [
   ['A Tribe Called Quest','The Low End Theory',1991,'Jive','01241-41418-1','Hip Hop','Vinyl','12"','33⅓','VG+',5,58,190,'2022-06-04','2022-06-11',''],
   ['Portishead','Dummy',1994,'Go! Beat','828 522-1','Electronic','Vinyl','12"','33⅓','NM',5,55,170,'2021-11-11','2021-11-19',''],
   ['Massive Attack','Mezzanine',1998,'Virgin','7243 8 45599 1 5','Electronic','Vinyl','12"','33⅓','NM',5,75,220,'2020-10-23','2020-10-29','2LP.'],
-  ['Miles Davis','Bitches Brew',1970,'Columbia','GP 26','Jazz','Vinyl','12"','33⅓','VG+',4,48,160,'2019-06-21','2019-06-29','2LP gatefold.'],
+  ['Miles Davis','Bitches Brew',1970,'Columbia','GP 26','Jazz','Vinyl','12"','33⅓','VG+',4,48,160,'2019-06-21','2019-06-29','4LP box set. The grooves feel like weather.'],
   ['Herbie Hancock','Head Hunters',1973,'Columbia','KC 32731','Jazz','Vinyl','12"','33⅓','VG+',5,34,110,'2020-04-17','2020-04-24',''],
   ['Aphex Twin','Selected Ambient Works 85-92',1992,'Apollo','AMB 3922 LP','Electronic','Vinyl','12"','33⅓','NM',5,85,240,'2021-04-02','2021-04-10','Belgian pressing.'],
   ['David Bowie','Low',1977,'RCA','PL 12522','Rock','Vinyl','12"','33⅓','VG+',5,60,180,'2019-01-08','2019-01-15',''],
@@ -3700,6 +3700,28 @@ function seedState(){
       colour:'', serial:'', signed:false,
       cover:'', tracks: TRACKS[title] || []
     };
+  });
+  // Demo potted discs: cover all 12 finishes and 1-4 LP counts so the inspect
+  // view and the per-copy style editor have something to show on first open.
+  const DEMO_DISCS = {
+    'Kind of Blue': [1, [['black','#151619','#2a2d33']]],
+    'Abbey Road': [1, [['solid','#f1e9dc','#cfc0a8']]],
+    'Blue Train': [1, [['translucent','#2a5fa8','#7fb0e8']]],
+    'The Dark Side of the Moon': [2, [['picture','#d8d4cc','#23252b'],['translucent','#7c8594','#cdd5e0']]],
+    'Discovery': [2, [['splatter','#f1e8ff','#7c3aed'],['galaxy','#191340','#f472b6']]],
+    'In Rainbows': [2, [['smoke','#3a3f4a','#9aa3b2'],['striped','#f3ead7','#d9483b']]],
+    'Currents': [2, [['swirl','#b98cff','#6d28d9'],['solid','#f59e0b','#b45309']]],
+    'Homogenic': [1, [['liquid','#cfe0ef','#7c3aed']]],
+    'good kid, m.A.A.d city': [3, [['split','#f4f1ea','#111827'],['solid','#2563eb','#93c5fd'],['metallic','#9ca3af','#f5f5f4']]],
+    'Bitches Brew': [4, [['galaxy','#1f1b4d','#f59e0b'],['smoke','#4b5563','#a3a3a3'],['swirl','#fb923c','#111827'],['translucent','#fbbf24','#fde68a']]]
+  };
+  records.forEach(r=>{
+    const d = DEMO_DISCS[r.title];
+    if(!d || r.wishlist || r.format !== 'Vinyl') return;
+    r.copies = [{
+      price: r.price, source: '', date: r.purchasedAt || '', colour: '', serial: '', signed: false,
+      lp: d[0], vstyles: d[1].map(a => ({ finish: a[0], base: a[1], secondary: a[2] }))
+    }];
   });
   // spread "added" dates over the last ~11 months so the shelf feels alive
   records.forEach((r,i)=>{
